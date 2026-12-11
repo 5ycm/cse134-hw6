@@ -109,10 +109,11 @@ function toCommit(entry) {
 }
 ```
 
-![The AI's review of my toCommit function](ai-review.png)
+![The AI's review of my toCommit function, part 1](ai-review-1.png)
+![The AI's review of my toCommit function, part 2](ai-review-2.png)
 
-What it recommended: [TODO]
+What it recommended: it said the function is easy to maintain because it checks the URL, message and date first and only then builds the object it returns. That matches the code: the two `if` lines return `null` before the `return { url, message, date }` line runs. Its one change was to pull the URL check out into a helper called `isValidGitHubUrl(url)`, so the rule lives in one named place. It also said `startsWith` would let through a fake domain like `https://github.com.evil.com/`.
 
-Would I adopt it: [TODO]
+Would I adopt it: no, I'm leaving it as it is for now. The URL check only happens in one place. Line 142 of `repo-activity.js` is the only `startsWith` in the file, and the other GitHub URLs in the component are ones my own code builds from the `repo` attribute, so they don't need checking. A helper for one line would just be one more thing to jump to when reading it. The AI's own summary says the same thing: keep it unless the check gets reused. Its point about the fake domain is wrong, though. I tried `"https://github.com.evil.com/x".startsWith("https://github.com/")` and it returns `false`, because the `/` after `.com` is part of the string being checked. If I add a second component that uses GitHub links, I'd make the helper then, and I'd probably have it parse the URL with `new URL()` and check the hostname, like `validateImageUrl` did in my HW5 dog widget.
 
-What I'd test first: [TODO]
+What I'd test first: `toCommit` is a regular top-level function, so I can call it from the browser console on the portfolio-site page. I'd check that a normal commit comes back as an object, and that a fake-domain URL, a missing message and a bad date each come back as `null`. I'd also check that a message with two lines only keeps the first line. Then I'd reload the page and make sure the commit list still shows up and still links to the right commits.
