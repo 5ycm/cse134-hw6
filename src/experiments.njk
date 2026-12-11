@@ -1,0 +1,31 @@
+---
+title: Experiments
+permalink: /experiments/
+layout: base.njk
+scripts: ["/dog-panel.js"]
+---
+<h1>Experiments</h1>
+<p>Small demos I built while learning web features in CSE 134B. They are here to show the techniques, not as part of my main portfolio.</p>
+
+<section class="dog-panel-section" id="dog-widget" aria-labelledby="dog-widget-heading">
+  <h2 id="dog-widget-heading">Web Component demo: Random Dog Widget</h2>
+  <p>My first Web Component, from Homework 5. It practices fetching from an API
+    (the <a href="https://dog.ceo/dog-api/">Dog CEO API</a>), handling errors and saving a preference.</p>
+
+  <button type="button" id="dog-panel-mode" class="dog-panel-mode" aria-pressed="false" hidden>Hide dog details</button>
+
+  <dog-panel>
+    <p class="dog-panel-fallback">Turn on JavaScript to load live dog photos in this demo.</p>
+  </dog-panel>
+</section>
+
+<section>
+  <h2>Audio and video</h2>
+  <p>Practice with the audio and video elements: a voice recording of mine and a free clip from Pexels.</p>
+  <audio controls>
+    <source src="/IMG_8947.mp3" type="audio/mpeg">
+  </audio>
+  <video controls width="320">
+    <source src="/5790141-hd_1920_1080_30fps.mp4" type="video/mp4">
+  </video>
+</section>

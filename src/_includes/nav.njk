@@ -1,0 +1,8 @@
+<nav>
+  <ul>
+    <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+    <li><a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a></li>
+    <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+    <li><a href="/experiments/"{% if page.url == "/experiments/" %} aria-current="page"{% endif %}>Experiments</a></li>
+  </ul>
+</nav>

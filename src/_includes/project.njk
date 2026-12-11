@@ -1,0 +1,32 @@
+---
+layout: base.njk
+---
+<p><a href="/projects/">← All projects</a></p>
+<article>
+  <h1>{{ title }}</h1>
+  <p class="project-meta">{{ year }} · {{ role }}</p>
+  <p><strong>{{ summary }}</strong></p>
+  {{ content | safe }}
+</article>
+
+{% if repo %}
+<section class="repo-activity-section" aria-labelledby="activity-heading">
+  <h2 id="activity-heading">Recent work on this project</h2>
+  <p>See what I changed most recently. This list comes live from GitHub, so it is always up to date.</p>
+
+  <label for="commit-count" class="commit-count-label" hidden>Commits to show</label>
+  <select id="commit-count" class="commit-count" hidden>
+    <option value="3">3</option>
+    <option value="5">5</option>
+    <option value="10">10</option>
+  </select>
+
+  <repo-activity repo="{{ repo }}" count="5">
+    <p class="repo-activity-fallback">
+      <a href="https://github.com/{{ repo }}/commits">View the commit history on GitHub</a>
+    </p>
+  </repo-activity>
+</section>
+{% endif %}
+
+<p><a href="/projects/">← Back to all projects</a></p>

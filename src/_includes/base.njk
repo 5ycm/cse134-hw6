@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | Brian Maloney</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+{%- for script in scripts %}
+  <script src="{{ script }}" defer></script>
+{%- endfor %}
+</head>
+<body>
+  <header>
+    {% include "nav.njk" %}
+    <button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button>
+  </header>
+  <main>
+{{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>

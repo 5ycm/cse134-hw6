@@ -1,0 +1,16 @@
+---
+title: Projects
+permalink: /projects/
+layout: base.njk
+---
+<h1>Projects</h1>
+<p>Things I have built. Pick one to see what it does and what I worked on.</p>
+
+<ul class="project-list">
+{%- for project in collections.projects | byOrder %}
+  <li>
+    <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+    <p>{{ project.data.summary }}</p>
+  </li>
+{%- endfor %}
+</ul>
